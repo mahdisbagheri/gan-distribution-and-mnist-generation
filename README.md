@@ -39,3 +39,18 @@ Install TensorFlow, Keras, PyTorch, torchvision, NumPy, SciPy, Matplotlib and Ju
 ## Limitations and attribution
 
 Adversarial losses alone do not establish generative quality. No FID, diversity benchmark or repeated-seed analysis was recorded. Adapted from supplied academic starter notebooks; redistribution rights should be verified before reuse.
+
+## Recorded results visualization
+
+![Recorded experiment comparison](figures/recorded_results.svg)
+
+## Dataset configuration and validation checks
+
+Set `PROJECT_DATA_DIR` to the input directory (standard: `data/`). Run from the repository root.
+
+```bash
+pip install -r requirements.txt
+python -m pytest -q
+```
+
+Tests check notebook syntax and selected model behavior; the full training runs are not part of the test suite.

@@ -1,0 +1,9 @@
+tensorflow
+keras
+torch
+torchvision
+numpy
+scipy
+matplotlib
+jupyter
+pytest
