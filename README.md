@@ -1,14 +1,41 @@
-# Generative Adversarial Networks
+# Generative Adversarial Networks: Distribution Learning and Image Generation
 
-Two experiments in adversarial learning: one-dimensional Gaussian distribution modeling with Keras and handwritten digit generation with PyTorch.
+Two adversarial learning experiments exploring continuous distribution modeling and unconditional handwritten digit generation.
 
-## Experiments
-- `gaussian_gan.ipynb`: distribution fitting and quantitative comparison.
-- `mnist_gan.ipynb`: fully connected GAN, 100-dimensional noise and 100 training epochs.
+## Gaussian distribution learning
 
-The Gaussian experiment did not reliably recover the target distribution. MNIST samples can be visualized across training epochs; no formal generative quality benchmark was recorded.
+A fully connected Keras GAN maps 10-dimensional noise to scalar samples. Generator and discriminator each use a 64-unit hidden layer. Training uses binary cross-entropy, Adam, batch size 128, real-label smoothing (0.9), and 3,000 update steps on a pool of 12,800 Gaussian observations.
 
-## Run
-Install `tensorflow`, `keras`, `torch`, `torchvision`, `numpy`, `scipy`, `matplotlib` and `jupyter`. Run the notebooks independently. MNIST downloads through torchvision.
+| Metric | Reference | Generated |
+|---|---:|---:|
+| Mean | -0.0088 | 3.2426 |
+| Standard deviation | 0.9943 | 0.3763 |
+| Wasserstein distance | — | 3.2514 |
 
-Adapted from course-provided starter notebooks with attribution retained. Verify redistribution permission before reusing the starter material.
+The generator produces a shifted, under-dispersed distribution rather than accurately recovering the target Gaussian.
+
+## MNIST digit generation
+
+A PyTorch GAN trained on MNIST with alternating generator and discriminator updates.
+
+- Generator: 100 → 32 → 64 → 128 → 784, with Tanh output.
+- Discriminator: 784 → 128 → 64 → 32 → 1 logit.
+- LeakyReLU, dropout, BCEWithLogitsLoss and Adam (LR 0.002).
+- Batch size 64; 100 epochs; real images normalized to [-1, 1].
+
+| Epoch | Discriminator loss | Generator loss |
+|---|---:|---:|
+| 1 | 1.1441 | 1.9365 |
+| 10 | 1.1803 | 1.0413 |
+| 50 | 1.1984 | 1.0284 |
+| 100 | 1.1635 | 1.0910 |
+
+Digit-like structures emerge over training, although artifacts remain. Fixed-noise visualizations track generation quality over time.
+
+## Getting started
+
+Install TensorFlow, Keras, PyTorch, torchvision, NumPy, SciPy, Matplotlib and Jupyter. Run [gaussian_gan.ipynb](gaussian_gan.ipynb) and [mnist_gan.ipynb](mnist_gan.ipynb) independently. MNIST downloads through torchvision.
+
+## Limitations and attribution
+
+Adversarial losses alone do not establish generative quality. No FID, diversity benchmark or repeated-seed analysis was recorded. Adapted from supplied academic starter notebooks; redistribution rights should be verified before reuse.
